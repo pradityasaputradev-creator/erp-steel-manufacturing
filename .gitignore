@@ -1,0 +1,8 @@
+﻿.env
+backend/api-laravel/.env
+backend/api-laravel/vendor/
+backend/api-laravel/node_modules/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+**/*.log

@@ -1,0 +1,102 @@
+services:
+  app:
+    image: serversideup/php:8.4-fpm
+    container_name: steelcore_app
+    working_dir: /var/www/html
+    environment:
+      PHP_OPCACHE_ENABLE: "1"
+    volumes:
+      - ./backend/api-laravel:/var/www/html
+    depends_on:
+      - db
+      - redis
+    networks:
+      - steelcore_net
+
+  nginx:
+    image: nginx:alpine
+    container_name: steelcore_nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./backend/api-laravel:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - steelcore_net
+
+  worker:
+    image: serversideup/php:8.4-fpm
+    container_name: steelcore_worker
+    working_dir: /var/www/html
+    command: php artisan queue:work --sleep=3 --tries=3
+    volumes:
+      - ./backend/api-laravel:/var/www/html
+    depends_on:
+      - app
+      - redis
+      - db
+    networks:
+      - steelcore_net
+
+  db:
+    image: mariadb:10.11
+    container_name: steelcore_db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_secret
+      MARIADB_DATABASE: steelcore_db
+      MARIADB_USER: steelcore_user
+      MARIADB_PASSWORD: steelcore_secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - steelcore_db_data:/var/lib/mysql
+    networks:
+      - steelcore_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: steelcore_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - steelcore_redis_data:/data
+    networks:
+      - steelcore_net
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    container_name: steelcore_meili
+    environment:
+      MEILI_MASTER_KEY: steelcore_dev_master_key
+    ports:
+      - "7700:7700"
+    volumes:
+      - steelcore_meili_data:/meili_data
+    networks:
+      - steelcore_net
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: steelcore_n8n
+    environment:
+      GENERIC_TIMEZONE: Asia/Jakarta
+      N8N_SECURE_COOKIE: "false"
+    ports:
+      - "5678:5678"
+    volumes:
+      - steelcore_n8n_data:/home/node/.n8n
+    networks:
+      - steelcore_net
+
+volumes:
+  steelcore_db_data:
+  steelcore_redis_data:
+  steelcore_meili_data:
+  steelcore_n8n_data:
+
+networks:
+  steelcore_net:
+    driver: bridge
+    
