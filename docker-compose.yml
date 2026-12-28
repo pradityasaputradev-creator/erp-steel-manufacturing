@@ -1,16 +1,15 @@
 services:
   db:
-    image: mariadb:10.11
+    image: postgres:17-alpine
     container_name: steelcore_db
     environment:
-      MARIADB_ROOT_PASSWORD: root_secret
-      MARIADB_DATABASE: steelcore_db
-      MARIADB_USER: steelcore_user
-      MARIADB_PASSWORD: steelcore_secret
+      POSTGRES_DB: steelcore_db
+      POSTGRES_USER: steelcore_user
+      POSTGRES_PASSWORD: steelcore_secret
     ports:
-      - "127.0.0.1:3306:3306"
+      - "127.0.0.1:5433:5432"
     volumes:
-      - steelcore_db_data:/var/lib/mysql
+      - steelcore_pg_data:/var/lib/postgresql/data
 
   redis:
     image: redis:7-alpine
@@ -42,7 +41,7 @@ services:
       - steelcore_n8n_data:/home/node/.n8n
 
 volumes:
-  steelcore_db_data:
+  steelcore_pg_data:
   steelcore_redis_data:
   steelcore_meili_data:
   steelcore_n8n_data:
