@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/pradityasaputradev-creator/erp-steel-manufacturing/backend/api-go/internal/bom"
 	"github.com/pradityasaputradev-creator/erp-steel-manufacturing/backend/api-go/internal/inventory"
 )
 
@@ -30,6 +31,7 @@ func main() {
 	defer db.Close()
 
 	mux := http.NewServeMux()
+	bom.Register(mux, db)
 	inventory.NewHandler(inventory.NewService(inventory.PostgresRepository{DB: db})).Register(mux)
 
 	log.Println("API jalan di http://localhost:8080")
