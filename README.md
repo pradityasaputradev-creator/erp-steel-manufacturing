@@ -34,8 +34,7 @@ flowchart TD
   J -- Gagal --> I
   J -- Lolos --> K[Packing]
   K --> L[Pengiriman]
-  L --> M[Diterima pembeli]
-  M --> N[Invoice]
+  L --> M[Invoice]
 ```
 
 ## Status
@@ -79,6 +78,7 @@ Akun pertama dibuat manual di tabel `users`, dengan password di-hash lewat `cryp
 - Mode Demo di halaman login masih ada.
 - Belum ada batas percobaan login.
 - Migrasi database masih dijalankan manual.
+
 
 
 
