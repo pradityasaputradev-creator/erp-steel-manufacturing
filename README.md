@@ -26,7 +26,7 @@ flowchart TD
   D -- Tidak --> E[Purchasing]
   E --> F[Gudang]
   D -- Ya --> F
-  F --> G["Produksi<br>potong, bor, rakit, las"]
+  F --> G[Produksi]
   G --> H{QC fabrikasi}
   H -- Gagal --> G
   H -- Lolos --> I[Galvanis]
@@ -78,6 +78,7 @@ Akun pertama dibuat manual di tabel `users`, dengan password di-hash lewat `cryp
 - Mode Demo di halaman login masih ada.
 - Belum ada batas percobaan login.
 - Migrasi database masih dijalankan manual.
+
 
 
 
