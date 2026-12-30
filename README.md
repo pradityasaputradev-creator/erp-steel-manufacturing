@@ -33,10 +33,9 @@ flowchart TD
   I --> J{QC galvanis}
   J -- Gagal --> I
   J -- Lolos --> K[Packing]
-  K --> N[Loading]
-  N --> L[Pengiriman]
-  L --> O[Pemasangan / erection]
-  O --> M[Invoice]
+  K --> L[Pengiriman]
+  L --> M[Diterima pembeli]
+  M --> N[Invoice]
 ```
 
 ## Status
@@ -80,5 +79,6 @@ Akun pertama dibuat manual di tabel `users`, dengan password di-hash lewat `cryp
 - Mode Demo di halaman login masih ada.
 - Belum ada batas percobaan login.
 - Migrasi database masih dijalankan manual.
+
 
 
