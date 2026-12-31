@@ -11,7 +11,7 @@ import (
     "github.com/pradityasaputradev-creator/erp-steel-manufacturing/backend/api-go/internal/platform/httpx"
 )
 
-var stages = []string{"cutting", "drilling", "fitting", "welding", "galvanizing", "qc"}
+var stages = []string{"cutting", "drilling", "fitting", "welding", "qc_fabrikasi", "galvanizing", "qc_galvanis", "packing", "shipped"}
 
 type WorkOrder struct {
     ID          string `json:"id"`
@@ -102,3 +102,4 @@ func Register(mux *http.ServeMux, db *pgxpool.Pool) {
         }
     })
 }
+

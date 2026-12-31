@@ -1,10 +1,10 @@
-<script setup>
+﻿<script setup>
 import { computed, onMounted, ref, watch } from "vue";
 import { useWorkOrderStore } from "../stores/workOrders";
 
 const woStore = useWorkOrderStore();
-const stages = ["", "cutting", "drilling", "fitting", "welding", "galvanizing", "qc"];
-const orderedStages = ["cutting", "drilling", "fitting", "welding", "galvanizing", "qc"];
+const stages = ["", "cutting", "drilling", "fitting", "welding", "qc_fabrikasi", "galvanizing", "qc_galvanis", "packing", "shipped"];
+const orderedStages = ["cutting", "drilling", "fitting", "welding", "qc_fabrikasi", "galvanizing", "qc_galvanis", "packing", "shipped"];
 
 const nextStageById = ref({});
 const selectedWoId = ref(null);
@@ -84,7 +84,7 @@ watch(
   sourceItems,
   (list) => {
     for (const w of list) {
-      if (!nextStageById.value[w.id]) {
+      if (!nextStageById.value[w.id] || stageIndex(nextStageById.value[w.id]) <= stageIndex(w.stage)) {
         const currentIdx = stageIndex(w.stage);
         const nextIdx = Math.min(currentIdx + 1, orderedStages.length - 1);
         nextStageById.value[w.id] = orderedStages[nextIdx];
@@ -148,7 +148,7 @@ onMounted(() => {
           <h2>Work Orders Fabrikasi</h2>
           <span v-if="isDemoActive" class="demo-badge">Mode Simulasi Lokal</span>
         </div>
-        <p class="wo-subtitle">Pantau dan perbarui tahapan proses workshop (cutting s/d QC)</p>
+        <p class="wo-subtitle">Pantau dan perbarui tahapan proses workshop (cutting s/d pengiriman)</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn-secondary" @click="toggleDemoMode">
@@ -237,7 +237,7 @@ onMounted(() => {
                     <select v-model="nextStageById[w.id]" class="mini-select">
                       <option v-for="s in orderedStages" :key="s" :value="s">{{ s }}</option>
                     </select>
-                    <button type="button" class="btn-mini" @click="onUpdateStage(w)">Update</button>
+                    <button type="button" class="btn-mini" @click="onUpdateStage(w)" :disabled="w.stage === 'shipped'">Update</button>
                   </div>
                 </td>
               </tr>
@@ -267,7 +267,7 @@ onMounted(() => {
           </div>
 
           <div class="pipeline-list">
-            <span class="pipeline-title">Alur 6 Tahap Fabrikasi:</span>
+            <span class="pipeline-title">Alur 9 Tahap Fabrikasi:</span>
             <div class="pipeline-steps">
               <span
                 v-for="(st, i) in orderedStages"
@@ -495,3 +495,4 @@ onMounted(() => {
   color: #4b5563;
 }
 </style>
+
